@@ -32,7 +32,7 @@ from config import BASE_URL, get_config
 from processor import extrair_atos, gerar_resumo
 from processor.extractor import Ato
 from scraper import baixar_edicao, extrair_texto_pdf, obter_edicao_do_dia
-from ui.brand import chart_tokens, is_dark_theme, render_brand_stripe
+from ui.brand import chart_tokens, render_brand_box
 from utils.auth import (
     alterar_senha,
     autenticar_usuario,
@@ -58,7 +58,6 @@ load_dotenv(Path(__file__).parent / ".env")
 ASSETS_DIR = Path(__file__).parent / "assets"
 ICON_PATH = ASSETS_DIR / "icone-prefeitura.png"
 LOGO_BRANCO_PATH = ASSETS_DIR / "logo-prefeitura-branco.png"
-LOGO_AZUL_PATH = ASSETS_DIR / "logo-prefeitura-azul.png"
 
 st.set_page_config(
     page_title="Diário Oficial — São Cristóvão/SE",
@@ -98,10 +97,6 @@ def _slug(texto: str) -> str:
         .decode("ascii")
     )
     return re.sub(r"[^a-zA-Z0-9]+", "-", limpo).strip("-").lower()
-
-
-def _logo_ativo() -> Path:
-    return LOGO_BRANCO_PATH if is_dark_theme() else LOGO_AZUL_PATH
 
 
 def _rotulo_curto_edicao(edicao: str) -> str:
@@ -1256,15 +1251,12 @@ def _render_login() -> None:
     _, col_centro, _ = st.columns([1.2, 1.6, 1.2])
     with col_centro:
         with st.container(border=True, gap="small"):
-            logo = _logo_ativo()
-            if logo.exists():
-                with st.container(horizontal_alignment="center"):
-                    st.image(
-                        str(logo),
-                        width=210,
-                        alt="Brasão e marca oficial da Prefeitura Municipal de São Cristóvão",
-                    )
-            render_brand_stripe(3)
+            render_brand_box(
+                LOGO_BRANCO_PATH,
+                alt="Brasão e marca oficial da Prefeitura Municipal de São Cristóvão",
+                max_width_px=210,
+                centered=True,
+            )
 
             st.title("Diário Oficial", anchor=False, text_alignment="center")
             st.caption("Acesso restrito a servidores autorizados", text_alignment="center")
@@ -1451,14 +1443,12 @@ historico_edicoes = _serie_edicoes_cached(limite=12)
 
 # --- Barra lateral institucional (Framed Sheet — São Cristóvão 2025) ---
 with st.sidebar:
-    logo_sidebar = _logo_ativo()
-    if logo_sidebar.exists():
-        st.image(
-            str(logo_sidebar),
-            width=195,
-            alt="Prefeitura Municipal de São Cristóvão — Cidade Mãe de Sergipe",
-        )
-    render_brand_stripe(3)
+    render_brand_box(
+        LOGO_BRANCO_PATH,
+        alt="Prefeitura Municipal de São Cristóvão — Cidade Mãe de Sergipe",
+        max_width_px=190,
+        centered=False,
+    )
 
     st.subheader("Consultar edição")
     if st.button(

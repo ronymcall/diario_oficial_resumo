@@ -63,10 +63,8 @@ Fonte de verdade visual extraída integralmente do **Manual de Uso da Marca — 
 ## 3. Brasão, Logotipo e Grafismo (Manual 2025, p. 2, 3 e 6)
 
 - **Ativos oficiais utilizados (sem modificação ou distorção):**
-  - `assets/logo-prefeitura-azul.png` — aplicado sobre superfícies claras (sidebar light e tela de login light).
-  - `assets/logo-prefeitura-branco.png` — aplicado exclusivamente sobre superfícies escuras (sidebar dark e tela de login dark).
+  - `assets/logo-prefeitura-branco.png` — aplicado na **Versão com Box e Nova Paleta de Cores** (Manual 2025, p. 3 e p. 6): marca negativa sobre box `#2C47B7` com faixa tricolor oficial (`#FF6D00` 50%, `#FFF800` 35%, `#00EDFF` 15%) na base, garantindo contraste `8,57:1` (WCAG AAA) tanto no modo claro quanto no modo escuro, sem dependência de rerun ao alternar tema.
   - `assets/icone-prefeitura.png` — favicon da aplicação.
-- **Faixa cromática institucional:** barra horizontal de `3px` nas proporções oficiais da marca (`#FF6D00` 50%, `#FFF800` 35%, `#00EDFF` 15%), aplicada como assinatura discreta na base da marca (sidebar e login).
 
 ---
 
